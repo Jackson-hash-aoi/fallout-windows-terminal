@@ -1,0 +1,5 @@
+# The games are copyrighted, and this folder also has your saves and settings.
+games/
+
+.venv/
+__pycache__/
