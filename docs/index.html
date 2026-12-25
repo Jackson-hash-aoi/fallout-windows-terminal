@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fallout 1 and 2 on Windows Terminal</title>
+<meta name="description" content="Play the original Fallout 1 and Fallout 2 on Windows Terminal, in full colour with mouse, keyboard and sound. Free, open source, and it uses your own Steam copy.">
+<link rel="canonical" href="https://jackson-hash-aoi.github.io/fallout-windows-terminal/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2312305a'/%3E%3Cpath d='M7 9l8 7-8 7M17 23h9' fill='none' stroke='%23ffd23f' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#12305a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fallout 1 and 2 on Windows Terminal">
+<meta property="og:description" content="The original games, running in a terminal tab, with mouse, keyboard and sound.">
+<meta property="og:url" content="https://jackson-hash-aoi.github.io/fallout-windows-terminal/">
+<meta property="og:image" content="https://jackson-hash-aoi.github.io/fallout-windows-terminal/share.jpg">
+<meta property="og:image:alt" content="Fallout 1 running in a Windows Terminal tab">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Fallout 1 and 2 on Windows Terminal","description":"Play the original Fallout 1 and Fallout 2 on Windows Terminal, in full colour with mouse, keyboard and sound.","url":"https://jackson-hash-aoi.github.io/fallout-windows-terminal/","codeRepository":"https://github.com/Jackson-hash-aoi/fallout-windows-terminal","programmingLanguage":"Python","runtimePlatform":"Windows Terminal","license":"https://opensource.org/license/mit","image":"https://jackson-hash-aoi.github.io/fallout-windows-terminal/share.jpg"}
+</script>
+<style>
+:root {
+  --blue: #12305a; --blue-deep: #0c2244; --blue-line: #31558a;
+  --yellow: #ffd23f; --text: #e6edf8; --soft: #b4c5de;
+  --mono: "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--blue); color: var(--text); font: 1.0625rem/1.6 var(--sans); }
+.wrap { max-width: 71rem; margin-inline: auto; padding-inline: 1.5rem; }
+a { color: var(--yellow); text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--mono); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { color: var(--yellow); font-size: clamp(2rem, 5.6vw, 3.6rem); font-weight: 600; letter-spacing: -.03em; max-width: 19ch; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; letter-spacing: -.02em; }
+p { margin: 0; max-width: 62ch; }
+
+header { padding-block: 4.5rem 3rem; }
+header p { margin-top: 1.25rem; font-size: 1.2rem; max-width: 54ch; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 2rem; }
+.download { background: var(--yellow); color: var(--blue-deep); font-weight: 650; text-decoration: none; padding: .75rem 1.4rem; border-radius: 4px; }
+.download:hover { background: #ffe07a; }
+
+.terminal { background: #0c0c0c; border-radius: 8px; overflow: hidden; box-shadow: 0 1.5rem 3.5rem rgb(4 14 32 / .55); }
+.tabs:not([hidden]) { display: flex; gap: 2px; background: #2d2d2d; padding: 8px 8px 0; }
+.tabs button { font: .9rem/1 var(--sans); color: #c8c8c8; background: transparent; border: 0; border-radius: 7px 7px 0 0; padding: .8rem 1.4rem; cursor: pointer; }
+.tabs button:hover { background: #3a3a3a; }
+.tabs button[aria-selected="true"] { background: #0c0c0c; color: #fff; }
+.tabs button:focus-visible { outline-offset: -4px; }
+.terminal img { display: block; width: 100%; height: auto; image-rendering: auto; }
+
+section { padding-block: 5rem 0; }
+.install { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 2.5rem 4rem; }
+ol { list-style: none; counter-reset: step; margin: 1.75rem 0 0; padding: 0; }
+ol li { counter-increment: step; position: relative; padding: 0 0 1.75rem 3.25rem; }
+ol li::before { content: counter(step); position: absolute; left: 0; top: -.1rem; font: 600 1.6rem/1.4 var(--mono); color: var(--yellow); }
+ol strong { display: block; font-size: 1.125rem; }
+code { font-family: var(--mono); font-size: .92em; background: var(--blue-deep); padding: .12em .4em; border-radius: 3px; white-space: nowrap; }
+.need { background: var(--blue-deep); border-radius: 8px; padding: 1.5rem 1.75rem; align-self: start; }
+.need h3 { font-size: 1.05rem; font-weight: 600; }
+.need ul { margin: .9rem 0 0; padding-left: 1.1rem; }
+.need li { margin-top: .5rem; }
+.need p { margin-top: 1rem; color: var(--soft); font-size: .97rem; }
+
+dl { margin: 1.75rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4rem; }
+dt { font-weight: 650; font-size: 1.125rem; }
+dd { margin: .35rem 0 0; color: var(--soft); max-width: 58ch; }
+.how p + p { margin-top: 1rem; }
+.how h2 + p { margin-top: 1.25rem; }
+
+footer { margin-top: 5.5rem; padding: 2rem 0 3rem; border-top: 1px solid var(--blue-line); color: var(--soft); font-size: .95rem; }
+footer p + p { margin-top: .5rem; }
+
+@media (max-width: 48rem) {
+  header { padding-block: 3rem 2.25rem; }
+  section { padding-block: 3.75rem 0; }
+  .install, dl { grid-template-columns: minmax(0, 1fr); }
+  .tabs button { padding: .8rem 1rem; }
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Fallout 1 and 2 on Windows Terminal</h1>
+  <p>The original games, running in a terminal tab or full screen. Full colour, with your mouse, keyboard and sound.</p>
+  <div class="actions">
+    <a class="download" href="https://github.com/Jackson-hash-aoi/fallout-windows-terminal/archive/refs/heads/main.zip">Download ZIP</a>
+    <a href="https://github.com/Jackson-hash-aoi/fallout-windows-terminal">See the code on GitHub</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="terminal">
+      <div class="tabs" role="tablist" aria-label="Screenshots" hidden>
+        <button role="tab" id="tab1" aria-controls="shot1" aria-selected="true">Fallout 1</button>
+        <button role="tab" id="tab2" aria-controls="shot2" aria-selected="false" tabindex="-1">Fallout 2</button>
+      </div>
+      <div id="shot1" role="tabpanel" aria-labelledby="tab1">
+        <img src="fallout1-1920.webp" srcset="fallout1-960.webp 960w, fallout1-1920.webp 1920w" sizes="(max-width: 71rem) 100vw, 68rem" width="1920" height="1040" alt="Fallout 1 in Windows Terminal: the player stands in the Junktown casino between gambling tables, with the game's control panel below.">
+      </div>
+      <div id="shot2" role="tabpanel" aria-labelledby="tab2">
+        <img src="fallout2-1920.webp" srcset="fallout2-960.webp 960w, fallout2-1920.webp 1920w" sizes="(max-width: 71rem) 100vw, 68rem" width="1920" height="1040" alt="Fallout 2 in Windows Terminal: the player stands at a stone archway in the Temple of Trials, with the game's control panel below.">
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap install" id="install">
+    <div>
+      <h2>Install it</h2>
+      <ol>
+        <li><strong>Download and unzip</strong> Get the <a href="https://github.com/Jackson-hash-aoi/fallout-windows-terminal/archive/refs/heads/main.zip">ZIP file</a> and unzip it to a folder where it can stay.</li>
+        <li><strong>Double-click <code>setup.cmd</code></strong> It finds your Steam copies, downloads the open-source Fallout engines from their official releases, and adds your games to Windows Terminal.</li>
+        <li><strong>Double-click <code>play-fallout1.cmd</code> or <code>play-fallout2.cmd</code></strong> The game opens full screen. F11 switches to a window.</li>
+      </ol>
+    </div>
+    <div class="need">
+      <h3>What you need</h3>
+      <ul>
+        <li>Windows 11</li>
+        <li><a href="https://aka.ms/terminal">Windows Terminal</a> 1.22 or newer</li>
+        <li><a href="https://www.python.org/downloads/">Python</a> 3.10 or newer</li>
+        <li>Fallout 1 or 2, installed through Steam</li>
+      </ul>
+      <p>One of the two games is enough. The games themselves are not included.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="questions">
+    <h2>Questions</h2>
+    <dl>
+      <div><dt>Is this the real game?</dt><dd>Yes. It is the original game data, run by the Fallout Community Edition engine. Only the way it gets on your screen is different.</dd></div>
+      <div><dt>What happens to my saves?</dt><dd>Setup copies them, and you continue from that copy. Your Steam folder is never changed, so new saves stay separate from the Steam version.</dd></div>
+      <div><dt>Does it work with the GOG version?</dt><dd>Not by itself. Setup only looks for Steam copies.</dd></div>
+      <div><dt>Does it work in other terminals?</dt><dd>It is made for Windows Terminal and has only been tested there.</dd></div>
+      <div><dt>Is it free?</dt><dd>Yes. The code is open source under the MIT license. You only need to own the games.</dd></div>
+      <div><dt>Can I play both at once?</dt><dd>No, only one game can run at a time. Close one before you start the other.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap how" id="how">
+    <h2>How a terminal shows Fallout</h2>
+    <p>The game runs in an invisible window. About 60 times a second its picture is read, and the parts that changed are sent to Windows Terminal as sixel graphics, a way to draw images in a terminal that dates back to the 1980s.</p>
+    <p>Your keys and mouse go the other way. The Windows arrow is hidden over the game, so you only see Fallout's own cursor.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Engines by Alexander Batalov: <a href="https://github.com/alexbatalov/fallout1-ce">Fallout 1 CE</a> and <a href="https://github.com/alexbatalov/fallout2-ce">Fallout 2 CE</a>.</p>
+    <p>An unofficial fan project. Fallout belongs to its owners.</p>
+  </div>
+</footer>
+
+<script>
+const tabs = [...document.querySelectorAll('[role=tab]')];
+const show = (chosen, focus) => tabs.forEach(tab => {
+  const on = tab === chosen;
+  tab.setAttribute('aria-selected', on);
+  tab.tabIndex = on ? 0 : -1;
+  document.getElementById(tab.getAttribute('aria-controls')).hidden = !on;
+  if (on && focus) tab.focus();
+});
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => show(tab));
+  tab.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') show(tabs[1 - i], true);
+  });
+});
+document.querySelector('.tabs').hidden = false;
+show(tabs[0]);
+</script>
+</body>
+</html>

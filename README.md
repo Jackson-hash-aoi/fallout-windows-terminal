@@ -2,6 +2,8 @@
 
 Play the original Fallout and Fallout 2 on Windows Terminal, in full colour, with mouse, keyboard and sound. The real games run in a terminal tab or full screen, drawn with sixel graphics.
 
+**[Website with more screenshots](https://jackson-hash-aoi.github.io/fallout-windows-terminal/)**
+
 ![Fallout 2 running in a Windows Terminal tab](docs/fallout2.png)
 
 ## What you need
