@@ -57,6 +57,10 @@ The game runs in an invisible window. About 60 times a second its picture is rea
 
 Run the tests with `.venv\Scripts\python.exe tests\test_sixel.py` and `.venv\Scripts\python.exe tests\test_input.py`.
 
+## License
+
+The code in this project is under the [MIT License](LICENSE). That does not cover the games, their artwork (including the screenshot above) or the engines, which have their own terms.
+
 ## Credits
 
 The engines are the Fallout Community Edition projects by Alexander Batalov. Fallout belongs to its owners. This is an unofficial fan project.
