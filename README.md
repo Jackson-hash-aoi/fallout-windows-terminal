@@ -21,6 +21,12 @@ The games are not included. Setup uses the copy that you own.
 
 Setup finds your Steam copies, downloads the [Fallout 1](https://github.com/alexbatalov/fallout1-ce) and [Fallout 2](https://github.com/alexbatalov/fallout2-ce) Community Edition engines from their official releases, and adds two Windows Terminal profiles. If you move the folder later, run `setup.cmd` again.
 
+### If Windows shows a warning
+
+Windows may say that it "protected your PC" when you open one of the `.cmd` files. It does that for files from the internet that have no paid signature. The files are plain text, so you can right-click them and choose **Edit** to see what they do. If you trust them, click **More info → Run anyway**.
+
+If Smart App Control blocks them, that button is missing and the project will not run on your PC. Turning Smart App Control off just for this is not recommended.
+
 ## Play
 
 Double-click `play-fallout1.cmd` or `play-fallout2.cmd`. You can also pick a "Fallout" profile from the menu next to Terminal's tabs.

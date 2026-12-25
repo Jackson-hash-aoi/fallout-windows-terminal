@@ -57,6 +57,10 @@ ol li { counter-increment: step; position: relative; padding: 0 0 1.75rem 3.25re
 ol li::before { content: counter(step); position: absolute; left: 0; top: -.1rem; font: 600 1.6rem/1.4 var(--mono); color: var(--yellow); }
 ol strong { display: block; font-size: 1.125rem; }
 code { font-family: var(--mono); font-size: .92em; background: var(--blue-deep); padding: .12em .4em; border-radius: 3px; white-space: nowrap; }
+.note { border: 1px solid var(--blue-line); border-radius: 8px; padding: 1.25rem 1.5rem; margin-top: .5rem; }
+.note h3 { font-size: 1.05rem; font-weight: 600; }
+.note p { margin-top: .6rem; color: var(--soft); }
+.note b { color: var(--text); }
 .need { background: var(--blue-deep); border-radius: 8px; padding: 1.5rem 1.75rem; align-self: start; }
 .need h3 { font-size: 1.05rem; font-weight: 600; }
 .need ul { margin: .9rem 0 0; padding-left: 1.1rem; }
@@ -114,6 +118,11 @@ footer p + p { margin-top: .5rem; }
         <li><strong>Double-click <code>setup.cmd</code></strong> It finds your Steam copies, downloads the open-source Fallout engines from their official releases, and adds your games to Windows Terminal.</li>
         <li><strong>Double-click <code>play-fallout1.cmd</code> or <code>play-fallout2.cmd</code></strong> The game opens full screen. F11 switches to a window.</li>
       </ol>
+      <div class="note">
+        <h3>If Windows shows a warning</h3>
+        <p>Windows may say that it "protected your PC", because the files come from the internet and have no paid signature. They are plain text, so you can right-click them and choose Edit to see what they do. If you trust them, click <b>More info</b>, then <b>Run anyway</b>.</p>
+        <p>If Smart App Control blocks them, that button is missing and the project will not run on your PC. Turning it off just for this is not recommended.</p>
+      </div>
     </div>
     <div class="need">
       <h3>What you need</h3>
